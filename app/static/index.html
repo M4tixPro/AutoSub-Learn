@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ro" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <meta name="description" content="AutoSub-Learn — transcriere locală și subtitrări care învață din corecții.">
+  <title>AutoSub-Learn</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigare principală">
+      <a class="brand" href="#projects" data-goto="projects" aria-label="AutoSub-Learn, pagina proiecte">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 36 13v14L20 36 4 27V13L20 4Z"/><path d="M14 16v8m6-12v16m6-12v8"/></svg></span>
+        <span class="brand-copy"><strong>AutoSub</strong><small>LEARN · STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Secțiuni">
+        <button class="nav-link active" data-page="projects"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span data-i18n="nav.projects">Proiecte</span><span class="nav-count" id="projectCount">0</span></button>
+        <button class="nav-link" data-page="transcribe"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10m8-12v14M4 10v4m16-4v4"/></svg><span data-i18n="nav.transcribe">Transcriere</span></button>
+        <button class="nav-link" data-page="editor"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h9M4 15h16M4 20h9M17 8v5m-2.5-2.5h5"/></svg><span data-i18n="nav.editor">Editor</span></button>
+        <button class="nav-link" data-page="dictionary"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 0 5 22V4.5Z"/><path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H20M9 7h7m-7 4h5"/></svg><span data-i18n="nav.dictionary">Dicționar</span><span class="nav-dot" aria-hidden="true"></span></button>
+        <button class="nav-link" data-page="chat"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span data-i18n="nav.chat">Chat AI</span><span class="nav-ai">AI</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-light" id="statusLight"></span><div><strong id="localStatus">Verific aplicația…</strong><small>Procesare locală</small></div></div>
+        <button class="nav-link settings-link" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2L6 11.9l1.5-2.6 1.7.7a8 8 0 0 1 1.7-1l.3-1.9h3l.3 1.9a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1-.1 2Z"/></svg><span data-i18n="nav.settings">Setări</span></button>
+        <div class="sidebar-footer"><span>v0.1.0</span><span>●</span><span>OFFLINE READY</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Deschide navigarea"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumb"><span id="breadcrumbSection" data-i18n="workspace">Workspace</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><strong id="breadcrumbCurrent">Proiecte</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="themeToggle" aria-label="Schimbă tema" title="Schimbă tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          <button class="user-chip" id="openSettings"><span class="avatar">A</span><span>Local</span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="notice-stack" id="notices" aria-live="polite"></div>
+
+        <section class="page active" id="page-projects" aria-labelledby="projectsHeading">
+          <div class="page-heading heading-row"><div><div class="eyebrow">BIBLIOTECA TA</div><h1 id="projectsHeading">Proiecte</h1><p class="subtitle">Toate fișierele și transcrierile tale, într-un singur loc.</p></div><button class="button primary" data-goto="transcribe"><svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg> Proiect nou</button></div>
+          <div class="metrics-grid" id="projectMetrics"></div>
+          <div class="hero-card project-hero">
+            <div class="hero-copy"><span class="eyebrow">AUTO-SUBTITRARE, REIMAGINATĂ</span><h2>Fiecare corecție face<br>următoarea transcriere mai bună.</h2><p>Lucrează local, păstrează controlul și construiește un dicționar adaptat vocabularului tău.</p><button class="button light-button" data-goto="transcribe">Începe o transcriere <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption"><span>●</span> AUTO-SYNC ACTIVE</div><div class="art-card">„Bună ziua, lumea!”<span>00:00:02,400</span></div></div>
+          </div>
+          <div class="section-head"><div><h2>Proiectele recente</h2><p>Reluare rapidă a lucrului.</p></div><div class="row-actions"><button class="text-button" id="refreshProjects">Reîmprospătează <svg viewBox="0 0 20 20"><path d="M16 8a6 6 0 1 0 0 4M16 4v4h-4"/></svg></button></div></div>
+          <div class="project-grid" id="projectList"><div class="empty-state"><span class="empty-icon">◫</span><strong>Încă nu ai proiecte</strong><p>Adaugă un fișier audio sau video ca să începi.</p></div></div>
+        </section>
+
+        <section class="page" id="page-transcribe" aria-labelledby="transcribeHeading">
+          <div class="page-heading"><div><div class="eyebrow">START WORKFLOW</div><h1 id="transcribeHeading">Transcriere nouă</h1><p class="subtitle">Încarcă unul sau mai multe fișiere. Poți continua să lucrezi în timp ce coada rulează.</p></div></div>
+          <div class="transcribe-layout">
+            <div class="panel upload-panel">
+              <div class="dropzone" id="dropZone" tabindex="0" role="button" aria-label="Adaugă fișiere audio sau video">
+                <input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.mp4,.mkv,.mov,.avi,.webm,.m4v" multiple hidden>
+                <span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+                <strong>Trage fișierele aici</strong><span>— sau <button class="inline-link" id="browseFiles" type="button">alege din calculator</button></span>
+                <small>MP3 · WAV · M4A · MP4 · MKV <b>până la dimensiunea permisă de sistem</b></small>
+              </div>
+              <div class="queue-wrap" id="queueWrap" hidden><div class="queue-title"><strong>Coada ta</strong><button class="text-button" id="clearQueue">Șterge tot</button></div><div id="queueList"></div></div>
+              <div class="form-divider"></div>
+              <div class="form-title"><div><h2>Setări transcriere</h2><p>Poți schimba acestea pentru fiecare fișier.</p></div><span class="badge badge-local">LOCAL</span></div>
+              <div class="form-grid">
+                <label class="field"><span>Model Whisper</span><select id="modelSelect"><option value="tiny">Tiny · cel mai rapid</option><option value="base" selected>Base · echilibrat</option><option value="small">Small · acuratețe bună</option><option value="medium">Medium · mai precis</option><option value="large-v3">Large v3 · maximă acuratețe</option></select><small>Modelele se descarcă automat la prima utilizare.</small></label>
+                <label class="field"><span>Limbă audio</span><select id="languageSelect"><option value="auto">Detectare automată</option><option value="ro">Română</option><option value="en">Engleză</option><option value="fr">Franceză</option><option value="de">Germană</option><option value="es">Spaniolă</option><option value="it">Italiană</option><option value="other">Altă limbă (cod ISO)</option></select></label>
+                <label class="field hidden" id="customLanguageField"><span>Cod limbă ISO</span><input id="customLanguage" placeholder="ex. ja"></label>
+              </div>
+              <div class="toggle-row"><div><strong>Voice Activity Detection</strong><small>Filtrează pauzele și zgomotul de fundal.</small></div><label class="switch"><input type="checkbox" id="vadToggle" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Timpi la nivel de cuvânt</strong><small>Activează karaoke și evidențierea cuvintelor incerte.</small></div><label class="switch"><input type="checkbox" id="wordToggle" checked><span></span></label></div>
+              <button class="button primary full-button" id="startQueue"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></svg> Transcrie fișierele din coadă</button>
+              <p class="subtle-note"><svg viewBox="0 0 20 20"><path d="M10 2 17 5v5c0 4-3 6.5-7 8-4-1.5-7-4-7-8V5l7-3Z"/><path d="m7 10 2 2 4-4"/></svg> Fișierele sunt procesate pe acest computer. Nu sunt încărcate în cloud.</p>
+            </div>
+            <aside class="stacked-side"><div class="panel progress-panel"><div class="panel-header"><div><span class="eyebrow">JOB ACTIV</span><h3 id="jobTitle">Pregătit de lucru</h3></div><span class="live-badge"><i></i> LOCAL</span></div><div class="progress-track"><span id="progressBar" style="width:0%"></span></div><div class="progress-meta"><span id="progressMessage">Adaugă fișiere în coadă pentru a începe.</span><b id="progressPercent">0%</b></div><div class="system-row"><span><i class="dot green"></i> CPU · INT8 (fallback)</span><span id="whisperStatus">Whisper: verificare</span></div></div>
+              <div class="panel help-panel"><div class="help-icon">✦</div><div><h3>Dicționar adaptiv</h3><p>Corectează subtitrările în editor și apasă <b>Salvează corecțiile</b>. Termenii confirmați ajung în promptul Whisper la transcrierile viitoare.</p><button class="text-button" data-goto="dictionary">Explorează dicționarul →</button></div></div></aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-editor" aria-labelledby="editorHeading">
+          <div class="page-heading heading-row editor-heading"><div><div class="eyebrow">SUBTITLE WORKSPACE</div><h1 id="editorHeading">Editor de subtitrări</h1><p class="subtitle" id="editorSubtitle">Alege un proiect pentru a începe editarea.</p></div><div class="editor-head-actions"><button class="button secondary small" id="undoButton" disabled title="Ctrl+Z"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg> Undo</button><button class="button secondary small" id="redoButton" disabled title="Ctrl+Shift+Z"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg></button><button class="button primary small" id="saveProject"><svg viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V4a1 1 0 0 1 1-1Z"/><path d="M8 3v6h8V3m-8 18v-7h8v7"/></svg> Salvează</button></div></div>
+          <div class="editor-toolbar panel" id="editorToolbar"><div class="toolbar-group"><button class="button secondary small" id="splitButton" title="Ctrl+Enter"><svg viewBox="0 0 24 24"><path d="M12 3v7m0 4v7M5 10h14M5 14h14"/></svg> Split</button><button class="button secondary small" id="mergeButton"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 17h14m-9-4 2 2 2-2"/></svg> Merge cu anteriorul</button><button class="button subtle small" id="saveCorrections"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg> Salvează corecțiile</button></div><div class="toolbar-group export-group"><label class="export-label" for="exportFormat">Exportă</label><select id="exportFormat"><option value="srt">SRT</option><option value="vtt">WebVTT</option><option value="ass">ASS</option><option value="txt">TXT</option><option value="json">JSON</option></select><button class="icon-button" id="exportButton" aria-label="Descarcă subtitrarea"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg></button></div></div>
+          <div class="editor-grid">
+            <div class="editor-main">
+              <div class="panel media-panel" id="mediaPanel"><div class="media-placeholder"><span>▶</span><strong>Deschide un proiect pentru a reda media</strong></div></div>
+              <div class="segment-panel panel"><div class="segment-panel-head"><div><h2>Segmente <span class="counter" id="segmentCount">0</span></h2><p>Apasă pe un rând pentru a sări la timp. Editează textul direct.</p></div><div class="confidence-legend"><span><i class="legend-low"></i> De verificat</span><span><i class="legend-auto"></i> Corectat automat</span></div></div><div class="segment-list" id="segmentList"><div class="empty-state compact"><strong>Niciun segment încă</strong><p>Începe o transcriere sau deschide un proiect salvat.</p></div></div></div>
+            </div>
+            <aside class="editor-side"><div class="panel side-card"><div class="side-card-title"><span class="card-icon blue">◷</span><div><span class="eyebrow">PROJECT INFO</span><h3>Rezumat</h3></div></div><div class="info-list" id="projectInfo"><div><span>Proiect</span><b>—</b></div><div><span>Durată</span><b>—</b></div><div><span>Limbă</span><b>—</b></div><div><span>Segmente</span><b>—</b></div></div></div>
+              <div class="panel side-card"><div class="side-card-title"><span class="card-icon violet">✦</span><div><span class="eyebrow">SUBTITLE HEALTH</span><h3>Calitate</h3></div></div><div class="quality-score"><div class="quality-ring" id="qualityRing"><span id="qualityValue">—</span></div><div><strong id="qualityLabel">Așteaptă transcrierea</strong><small id="qualitySub">Scor bazat pe încrederea Whisper</small></div></div><div class="quality-tips" id="qualityTips"><span>•</span> Cuvintele incerte sunt evidențiate automat.</div></div>
+              <div class="panel side-card style-card"><div class="side-card-title"><span class="card-icon orange">Aa</span><div><span class="eyebrow">EXPORT STYLE</span><h3>Stil subtitrare</h3></div></div><label class="field mini-field"><span>Font</span><input id="styleFont" value="Arial"></label><div class="style-inputs"><label class="field mini-field"><span>Mărime</span><input type="number" id="styleSize" min="8" max="120" value="48"></label><label class="field mini-field"><span>Culoare</span><input type="color" id="styleColor" value="#ffffff"></label></div><div class="style-inputs"><label class="field mini-field"><span>Contur</span><input type="color" id="styleOutline" value="#000000"></label><label class="field mini-field"><span>Poziție</span><select id="stylePosition"><option value="bottom">Jos</option><option value="center">Centru</option><option value="top">Sus</option></select></label></div><label class="toggle-inline"><span>Karaoke word-highlight</span><input type="checkbox" id="styleKaraoke"></label><button class="button secondary full-button small" id="saveStyle">Salvează stilul</button></div></aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-dictionary" aria-labelledby="dictionaryHeading">
+          <div class="page-heading heading-row"><div><div class="eyebrow">PERSONAL VOCABULARY</div><h1 id="dictionaryHeading">Dicționar adaptiv</h1><p class="subtitle">Corecțiile tale devin reguli, după numărul de confirmări ales în Setări.</p></div><div class="row-actions"><button class="button secondary" id="exportDictionaryJson">Export JSON</button><button class="button secondary" id="exportDictionaryCsv">Export CSV</button><label class="button primary file-button">Importă<input type="file" id="dictionaryImport" accept=".json,.csv" hidden></label></div></div>
+          <div class="metrics-grid dictionary-metrics" id="dictionaryMetrics"></div>
+          <div class="panel dictionary-panel"><div class="dictionary-toolbar"><div><h2>Reguli învățate</h2><p>Potrivire pe cuvânt întreg, cu opțiune de context.</p></div><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="dictionarySearch" type="search" placeholder="Caută un termen…" aria-label="Caută în dicționar"></label></div><div class="table-scroll"><table class="dictionary-table"><thead><tr><th>TRANSCRIERE</th><th>CORECȚIE</th><th>LIMBĂ / CONTEXT</th><th>CONFIRMĂRI</th><th>STATUS</th><th></th></tr></thead><tbody id="dictionaryRows"><tr><td colspan="6"><div class="empty-state compact"><strong>Dicționarul este gol</strong><p>Corectează o transcriere și salvează diferențele pentru a învăța termeni noi.</p></div></td></tr></tbody></table></div><div class="table-footer" id="dictionaryFooter">0 reguli</div></div>
+          <div class="dictionary-note"><span>✦</span><p><strong>Cum funcționează învățarea?</strong> O pereche de cuvinte este propusă automat după <b id="confirmationCount">2 confirmări</b>. Termenii corecți sunt adăugați și în promptul Whisper pentru transcrieri viitoare.</p></div>
+        </section>
+
+        <section class="page" id="page-chat" aria-labelledby="chatHeading">
+          <div class="page-heading"><div><div class="eyebrow">AI CO-PILOT</div><h1 id="chatHeading">Chat AI</h1><p class="subtitle">Comenzi în limbaj natural, cu preview și confirmare înainte de aplicare.</p></div></div>
+          <div class="chat-layout"><div class="panel chat-panel"><div class="chat-toolbar"><div class="chat-title"><span class="ai-orb">✦</span><div><strong>Subtitle assistant</strong><small><i class="dot green"></i> Propuneri sigure · confirmi fiecare schimbare</small></div></div><label class="provider-select"><span>Provider</span><select id="chatProvider"><option value="openai_compatible">OpenAI-compatibil</option><option value="gemini">Google Gemini</option><option value="nvidia">NVIDIA NIM</option><option value="anthropic">Anthropic</option></select></label></div><div class="chat-messages" id="chatMessages"><div class="chat-welcome"><div class="welcome-spark">✦</div><h2>Cu ce te ajut?</h2><p>Alege un proiect și cere o modificare. Vei vedea un preview înainte de aplicare.</p><div class="prompt-suggestions"><button data-prompt="Împarte segmentele mai lungi de 5 secunde.">Împarte segmentele peste 5 s <span>↗</span></button><button data-prompt="Pune textul galben cu contur negru, jos.">Stil galben cu contur negru <span>↗</span></button><button data-prompt="Tradu subtitrarea în engleză.">Tradu în engleză <span>↗</span></button><button data-prompt="Formatează ca subtitrare pentru TikTok, mare și centrată.">Format TikTok <span>↗</span></button></div></div></div><div class="chat-compose"><textarea id="chatInput" rows="2" placeholder="Ex. fă subtitrarea mai scurtă…" aria-label="Mesaj pentru asistent"></textarea><button class="send-button" id="sendChat" aria-label="Trimite mesaj"><svg viewBox="0 0 24 24"><path d="m4 4 17 8-17 8 3-8-3-8Z"/><path d="M7 12h14"/></svg></button></div><div class="chat-footnote"><svg viewBox="0 0 16 16"><path d="M8 1.5 14 4v4c0 3-2.5 5.2-6 6.5C4.5 13.2 2 11 2 8V4l6-2.5Z"/></svg> Context trimis providerului selectat; cheile rămân în profilul local.</div></div><aside class="panel chat-context"><div class="side-card-title"><span class="card-icon violet">⌘</span><div><span class="eyebrow">CONTEXT PROIECT</span><h3>Pregătit pentru chat</h3></div></div><div class="context-box" id="chatContext"><div class="context-icon">▤</div><strong>Niciun proiect selectat</strong><p>Deschide un proiect în editor. Chatul va primi segmentele, stilul și termenii din dicționar.</p><button class="button secondary small" data-goto="projects">Alege proiect</button></div><div class="context-list"><div><span>▤</span> Segmentele curente</div><div><span>✦</span> Stil și formatare</div><div><span>▤</span> Dicționar personal</div></div><button class="text-button" data-goto="settings">Configurează providerii AI →</button></aside></div>
+        </section>
+
+        <section class="page" id="page-settings" aria-labelledby="settingsHeading">
+          <div class="page-heading"><div><div class="eyebrow">PREFERINȚE LOCALE</div><h1 id="settingsHeading">Setări</h1><p class="subtitle">Configurează motorul, învățarea și furnizorii AI. Cheile API se păstrează numai pe acest dispozitiv.</p></div></div>
+          <div class="settings-layout"><div class="settings-nav panel"><button class="settings-tab active" data-settings-tab="general">General</button><button class="settings-tab" data-settings-tab="dictionary">Dicționar</button><button class="settings-tab" data-settings-tab="providers">Provideri AI</button></div><div class="settings-content">
+            <section class="panel settings-card settings-section active" id="settings-general"><div class="settings-card-head"><div><h2>Preferințe generale</h2><p>Personalizează aspectul și valorile implicite.</p></div></div><div class="form-grid"><label class="field"><span>Temă</span><select id="settingsTheme"><option value="dark">Întunecată</option><option value="light">Luminoasă</option></select></label><label class="field"><span>Model Whisper implicit</span><select id="settingsModel"><option value="tiny">Tiny</option><option value="base">Base</option><option value="small">Small</option><option value="medium">Medium</option><option value="large-v3">Large v3</option></select></label><label class="field"><span>Limbă implicită</span><select id="settingsLanguage"><option value="auto">Detectare automată</option><option value="ro">Română</option><option value="en">Engleză</option></select></label></div><div class="subtle-note settings-note"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8h.01"/></svg> Toate fișierele sunt salvate în spațiul local al utilizatorului, în afara repository-ului.</div></section>
+            <section class="panel settings-card settings-section" id="settings-dictionary"><div class="settings-card-head"><div><h2>Învățare din corecții</h2><p>O regulă devine automată după suficiente confirmări independente.</p></div></div><label class="field max-field"><span>Confirmări necesare</span><input id="minConfirmations" type="number" min="1" max="100" value="2"><small>Valoare implicită: 2 confirmări.</small></label><div class="toggle-row setting-toggle"><div><strong>Potrivire contextuală pentru omonime</strong><small>Dacă este activată, folosește cuvintele vecine salvate la învățare.</small></div><label class="switch"><input type="checkbox" id="contextMatching"><span></span></label></div><div class="subtle-note settings-note"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8h.01"/></svg> Înlocuirile respectă limitele de cuvânt întreg și păstrează capitalizarea.</div></section>
+            <section class="panel settings-card settings-section" id="settings-providers"><div class="settings-card-head"><div><h2>Provideri AI</h2><p>Opțional. Chatul poate folosi furnizori cloud sau un endpoint local OpenAI-compatibil.</p></div><span class="badge badge-private">CHEI LOCALE</span></div><div class="provider-cards" id="providerCards"></div><div class="subtle-note settings-note"><svg viewBox="0 0 20 20"><path d="M10 2 17 5v5c0 4-3 6.5-7 8-4-1.5-7-4-7-8V5l7-3Z"/><path d="m7 10 2 2 4-4"/></svg> Cheile sunt scrise în settings.json din profilul local al utilizatorului, niciodată în cod sau în repository.</div></section>
+            <div class="settings-actions"><span id="settingsSaved" class="subtle-note"></span><button class="button primary" id="saveSettings">Salvează setările</button></div>
+          </div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/i18n.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
