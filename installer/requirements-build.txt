@@ -1,0 +1,16 @@
+# Target: Windows x64, CPython 3.10-3.12.
+# PyInstaller toolchain and Windows desktop wrapper.
+PyInstaller>=6.10,<7
+pyinstaller-hooks-contrib>=2024.10
+pywebview>=5.3
+pythonnet>=3.0.3; platform_system == "Windows"
+
+# Runtime base for the launcher and the packaged FastAPI/Whisper application.
+# Keep the app's own requirements.txt authoritative for additional providers,
+# database drivers and any project-specific constraints.
+fastapi>=0.110,<1
+uvicorn>=0.27,<1
+python-multipart>=0.0.9
+faster-whisper>=1.1,<2
+ctranslate2>=4.4,<5
+onnxruntime>=1.18,<2
