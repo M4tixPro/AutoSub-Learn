@@ -11,7 +11,7 @@
 - Verificare sandbox: 21 teste pytest trecute, Ruff curat, JavaScript validat cu Node; server și upload/media/API verificate.
 
 ## In progress
-- Nicio modificare funcțională rămasă; PR-ul se deschide din branch-ul curent.
+- Implementarea este în PR #2, deschis din branch-ul curent.
 
 ## Next
 - Testare manuală pe Windows 10/11, cu ffmpeg, CUDA și model Whisper descărcat.
